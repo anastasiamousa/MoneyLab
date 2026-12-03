@@ -6,33 +6,29 @@
 //
 
 import XCTest
+import MoneyCore
 @testable import MoneyLab
 
 final class MoneyLabTests: XCTestCase {
 
-    override func setUpWithError() throws {
-        // Put setup code here. This method is called before the invocation of each test method in the class.
-    }
+    func testDashboardViewModelCalculatesSummary() {
+        let transactions = [
+            MoneyTransaction(amount: Money(amount: 1000, currency: .eur), date: .now, type: .income, category: .salary),
+            MoneyTransaction(amount: Money(amount: 200, currency: .eur), date: .now, type: .expense, category: .groceries)
+        ]
 
-    override func tearDownWithError() throws {
-        // Put teardown code here. This method is called after the invocation of each test method in the class.
-    }
+        let viewModel = DashboardViewModel(transactions: transactions)
 
-    func testExample() throws {
-        // This is an example of a functional test case.
-        // Use XCTAssert and related functions to verify your tests produce the correct results.
-        // Any test you write for XCTest can be annotated as throws and async.
-        // Mark your test throws to produce an unexpected failure when your test encounters an uncaught error.
-        // Mark your test async to allow awaiting for asynchronous code to complete. Check the results with assertions afterwards.
-        // XCTest Documentation
-        // https://developer.apple.com/documentation/xctest
+        XCTAssertEqual(viewModel.balance.amount, 800)
+        XCTAssertEqual(viewModel.income.amount, 1000)
+        XCTAssertEqual(viewModel.expenses.amount, 200)
     }
+    
+    func testDashboardViewModelHandlesEmptyTransactions() {
+        let viewModel = DashboardViewModel(transactions: [])
 
-    func testPerformanceExample() throws {
-        // This is an example of a performance test case.
-        self.measure {
-            // Put the code you want to measure the time of here.
-        }
+        XCTAssertEqual(viewModel.balance.amount, 0)
+        XCTAssertEqual(viewModel.income.amount, 0)
+        XCTAssertEqual(viewModel.expenses.amount, 0)
     }
-
 }
