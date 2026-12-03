@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		EC983C7E30C0A3B300700E2E /* MoneyCore in Frameworks */ = {isa = PBXBuildFile; productRef = EC983C7D30C0A3B300700E2E /* MoneyCore */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		EC983C5130C098CD00700E2E /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -52,6 +56,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				EC983C7E30C0A3B300700E2E /* MoneyCore in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -112,6 +117,7 @@
 			);
 			name = MoneyLab;
 			packageProductDependencies = (
+				EC983C7D30C0A3B300700E2E /* MoneyCore */,
 			);
 			productName = MoneyLab;
 			productReference = EC983C4330C098C300700E2E /* MoneyLab.app */;
@@ -195,6 +201,9 @@
 			);
 			mainGroup = EC983C3A30C098C300700E2E;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				EC983C7C30C0A3B300700E2E /* XCLocalSwiftPackageReference "../MoneyCore" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = EC983C4430C098C300700E2E /* Products */;
 			projectDirPath = "";
@@ -395,6 +404,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 795DD242JA;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -426,6 +436,7 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 795DD242JA;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -570,6 +581,20 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		EC983C7C30C0A3B300700E2E /* XCLocalSwiftPackageReference "../MoneyCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../MoneyCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		EC983C7D30C0A3B300700E2E /* MoneyCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = MoneyCore;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = EC983C3B30C098C300700E2E /* Project object */;
 }
